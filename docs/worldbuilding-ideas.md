@@ -1,5 +1,53 @@
 # Captive Sky — Weekly Worldbuilding Ideas
 
+## 2026-11-29 — From resident feedback to visible work, fix the camera, and give craft a public life
+
+**Current-main review (2026-11-29):** Recent code is no longer dormant. The optional resident-feedback invitation was compiled and exercised in a 960-second isolated run: Aster, Innkeeper, and Raven each received one invitation, none submitted a request, and an Aster–Innkeeper conversation delivered four lines. A BlueJar promise prototype now includes a world-state ledger, deadline transitions, visible carry/set-down, witnessed delivery and Chronicle/Atlas provenance, but the corrected jar placement in the ignored local Island map and the end-to-end social lifecycle are not yet visually verified. The offline World Atlas and personal place-name inspection are implemented; the checked-in memories contained no actual place-name claim as of November 25. The November 25 current-main spectator run reached world-ready and exited normally. Latest commits `e0df85e7` and `86343406` work on establishing-camera collision clearance after saved Inn shots revealed foreground counter/beam clipping. The latest sweep change needs a new build and capture. Assets under `Content` and local map state are not fully represented in git; do not infer visual success from source commits. Sources: `docs/findings/2026-11-23-social-commitment-conversation.md`, `docs/findings/2026-10-11-request-accumulation-playtest.md`, `Source/CaptiveSky_2/Agent/IslandSpectator.cpp`, `Scripts/Build-WorldAtlas.py`.
+
+### 1. Turn resident feedback into a bounded, inspectable proposal — not an automatic build
+
+**What the player experiences:** A resident who has actually noticed a recurring inconvenience can optionally propose a change, such as moving a practical object or improving a muddy approach. The proposal appears in a caretaker review inbox with the resident's own words, observed evidence, location, predicted footprint and a *preview* of the possible result. The player can accept, reject or defer; no physical world modification happens on submission.
+
+**Why it matters:** The new 12-minute feedback invitation is already delivered successfully, but no resident chose `request_upgrade` in the 960-second run. Rather than prompt more aggressively, build the downstream bridge between agency and safe world changes. This is the future resident-driven construction pipeline in miniature: intent, evidence, deterministic validation, human review, reversible world operation.
+
+**Why it fits:** `AgentBrainComponent`, `AgentModelTier`, the existing asset-request queue, `IslandWorldStateSubsystem`, trail/landmark evidence and the observer Chronicle are natural anchors. Keep the proposal schema and approval outcome serializable outside Unreal. A proposal must reference actual observations, not conjure history.
+
+**Smallest practical step:** One schema for a proposed `place_small_object` change with stable ID, proposer, place anchor, dimensions, safety validation, and review state. Generate an offline HTML review card from the queue, and an Unreal-only nonpersistent ghost placement; require explicit approval before a durable modification. Test duplicate proposals, rejection, invalid footprints and replay.
+
+**First visual milestone:** One actual resident proposal appears alongside a before/ghost-preview comparison in the same camera view, with no unauthorized world change. One carefully authored small practical object will make the idea tangible.
+
+### 2. Build a dependable Inn establishing shot, then make its first frame beautiful
+
+**What the player experiences:** A fixed, intentional camera reveals the Inn's working interior without the lens intersecting counters or beams. In a rainy evening scene, the Innkeeper and Aster occupy a readable composition: practical light on the counter, visible depth through the room, weather through the opening, and clear silhouettes rather than clutter.
+
+**Why it matters:** This week's source changes directly target spectator camera clearance. Earlier captures proved that a point trace can report a clear sightline even while nearby furniture dominates the camera. The new 45 cm sphere sweep is a sensible attempt but has not yet been verified by a new render. Reliable cameras make every subsequent visual iteration measurable. Visual quality remains a first-class goal.
+
+**Why it fits:** `IslandSpectator.cpp` now selects candidate positions by collision sweeps; the existing Inn, tagged counter, resident actors, day/night weather and bounded capture tooling provide a concrete scene. Known material fallback and VRAM constraints argue for one controlled beauty slice, not global foliage expansion.
+
+**Smallest practical step:** Rebuild current main, capture the same Inn view before/after the sweep, and assert minimum camera clearance against counter/beam collision. Then tune only that view's practical lights, material response and 2–3 hero props. Preserve a performance and memory baseline.
+
+**First visual milestone:** A repeatable 10-second Inn establishing shot, no foreground obstruction, credible exposure and weather outside, no default-material surfaces, p95 at or above 30 FPS on the tested hardware. Authored counter, glass, cloth and bread assets have disproportionate value.
+
+### 3. Give a craft tradition an actual shared critique
+
+**What the player experiences:** Two residents examine a new object made by one of them. One notices balance or material choice; another prefers an earlier attempt. The maker can accept, dispute or ignore the criticism. A later version shows a traceable design change. A visitor can see both objects and hear different, attributed judgments, not a universal quality score.
+
+**Why it matters:** Existing craft attempts and teaching records are promising, but a tradition needs selective evaluation, disagreement and visible revision to become culture. Excellence should be earned through experiments and social recognition, not assigned by a global LLM label.
+
+**Why it fits:** The craft-tradition ledger, resident memory, delivered conversations, Inn presentation and Chronicle support a bounded critique event. Make evaluations source-attributed, limited to genuinely perceived properties, and preserve dissent. The canonical record stores the artifact version and provenance; Unreal only renders approved authored variants.
+
+**Smallest practical step:** One `ArtifactReview` record linked to a real craft attempt, reviewer, observed property, judgment and source conversation. Allow exactly one later revision referencing that review. Use two authored variants of a small mobile or ceramic object, rather than procedural asset generation.
+
+**First visual milestone:** In the Inn workshop, two related objects sit side by side while residents compare them; the revised object visibly incorporates one discussed change. High-quality glass/ceramic/metal materials and hand interaction animation would make the culture legible.
+
+### Concept art — Rain Workshop: A Shared Critique
+
+**Complete reproducible direction:** Cinematic wide 16:9 interior at night, camera at table height looking diagonally across a practical workshop adjoining the Inn. Outside a broad rain-streaked opening, a dark forest path and a few low practical lamps recede into mist; a raven briefly perches high on the frame. Three residents work around a crowded table, one holding up a delicate resident-built kinetic mobile of translucent ceramic or glass leaf forms and slender bronze members. Another examines the balance; a third studies earlier sketches and records a change. Nearby hang two previous versions, repaired and imperfect, with maker marks and different geometries. Warm task lighting gives the mobile luminous edges and casts intricate moving shadows onto mineral plaster; outside, wet rock and foliage remain cold blue. Composition emphasizes faces, hands, craft, shadows, the rain threshold, and distinct material surfaces, not a picturesque coastal panorama. Use contemporary, old or novel techniques only where they suit the job: serviceable steel brackets, hand-worked ceramic, repairable wood bench, functional task lamps. Mood curious, exacting, generous, quietly alive. Signature detail: a small altered leaf element on the newest mobile matches an annotated sketch, making critique and revision visible. This is aspirational art direction, not a claim that the workshop or mobile already exists in the map.
+
+**Generated image:** Created for this run and delivered in ChatGPT. The connected GitHub file writer accepts UTF-8 text, not image binary, so no repository image path is claimed.
+
+---
+
 ## 2026-11-22 — Promises, Wind Arch weather theatre, and names that become history
 
 **Repository review (updated 2026-11-25):** The November 22 proposals are still useful next slices, and the first one now has a committed prototype. Commits `f3b463a3` and `90ab296f` add Aster's optional BlueJar promise, visible pickup/carry/set-down, witnessed delivery to the Inn counter, and fulfilled-object restoration. A current-main UE 5.8.3 editor target build succeeded (13 actions) after fixing a null console-variable lookup crash in `Think()` (`c7ee0ff0`). A bounded standalone spectator run then reached Island world-ready and completed 205.5 seconds / 12 model requests without fatal errors. Residents moved, noticed wildlife, and retained observations, but the run produced no conversation, place-name claim, or promise event. This validates the crash fix and basic autonomous runtime activity, not the social lifecycle. The local Island map still needs the corrected BlueJar setup script and an in-editor visual check; the editor was not modified during this run. Visual captures point to follow-up presentation work at the sparse shoreline, dense Tideglass cover, Inn camera clipping, and Listening Stones construction. Details and limits are recorded in [the runtime finding](findings/2026-11-23-social-commitment-conversation.md#current-main-runtime-verification--2026-11-25).
