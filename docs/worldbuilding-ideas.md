@@ -1,5 +1,51 @@
 # Captive Sky — Weekly Worldbuilding Ideas
 
+## 2026-12-06 — Prove the world survives its lens, build a woodland crossing, and make maintenance cultural
+
+**Repository evidence reviewed (2026-12-06):** Current `main` still ends at the November 29 documentation commit `864d7459`; no newer tracked implementation commits appeared in the recent commit search. The existing `Scripts/Build-WorldAtlas.py` explicitly consumes stopped-world snapshots, never opens Unreal and is read-only. `docs/findings/2026-11-23-social-commitment-conversation.md` reports that the BlueJar lifecycle has code and a successful current-main spectator run, but no verified promise fulfillment and that the local map/prop state is ignored by Git. The resident-feedback run delivered invitations without proposals. The Inn spectator camera's sweep fix remains unverified by a new render. These are not claims that the proposed work below is already implemented.
+
+### 1. Make a canonical snapshot/replay contract that survives restarting Unreal
+
+**What the player sees:** A resident leaves a small object at a known place, a trail grows from actual use, or a social obligation becomes due. Quit Unreal entirely, restart, and the same world facts are still present. An offline Atlas view agrees with the resumed Unreal scene. A visitor's absence never rewinds the world.
+
+**Why it matters:** The architectural north star needs a *tested boundary* between world truth and its renderer. This is a more valuable next step than adding a new standalone ledger. A repeatable save/reload/compare harness exposes where gameplay still depends on actor state or ignored local map edits.
+
+**Why it fits:** `IslandWorldStateSubsystem`, `IslandChronicle`, the BlueJar commitment and placement path, `IslandTrail`, and `Scripts/Build-WorldAtlas.py` already provide specific state to inspect. The November 25 note identifies a real gap between tracked source and local ignored Island content.
+
+**Smallest practical implementation:** Create a deterministic, read-only snapshot manifest of stable IDs, schema versions, saved clock, trail summaries, commitment IDs/status, and persisted object placement. Write a Python comparator that runs against two *explicitly copied, stopped-world* snapshots, with stable ordering and clear missing/changed/unknown fields. First test a synthetic fixture, then one bounded save → shutdown → reload → save round trip; never mutate the canonical save in the comparator. Do not pretend that the BlueJar is proven until a current-main in-game run validates its authored placement.
+
+**First visual milestone:** Side-by-side Atlas and Unreal views of the same single persistent object and path before and after a full process restart, plus a zero-unexpected-difference report. A modest prop suffices; correctness is the achievement.
+
+### 2. Build one magnificent woodland stream crossing as an *authored art slice*, not yet autonomous construction
+
+**What the player sees:** The Island's woodland transitions into a shaded ravine. Water moves through layered wet stone, moss and ferns; a carefully engineered narrow crossing frames a distant animal and an inhabited path. At human height the scene reads as a coherent place rather than a collection of procedural foliage.
+
+**Why it matters:** Recent bounded Game reviews repeatedly found bare brown mid-distance, thin canopy silhouettes, and placeholder-looking landmark materials. This week the major payoff must be visible. The crossing also becomes a reusable visual target for future resident-approved modifications, but the first iteration should not falsely claim a bridge was autonomously built.
+
+**Why it fits:** Existing woodland broadleaf/spruce communities, `IslandTrail` worn-ground evidence, the Wind Arch/woodland area, water/wetness/weather presentation and spectator capture/profiling tooling are usable foundations. Prior Beech and hazel findings warn against blindly scattering unproven foliage or increasing density.
+
+**Smallest practical implementation:** In a disposable level or isolated camera slice, author a 15–25 m woodland corridor and small crossing using a few high-quality rock/bark/fern assets and a bridge mesh with credible supports. Lock one fixed camera and profile before adding anything to the main Island. If a flowing stream cannot be implemented safely with current water tools, use an existing water setting or a bounded material/VFX prototype, not an untested landscape rewrite. Keep geology immutable.
+
+**First visual milestone:** One 15-second real-RHI traversal with a clean near/mid/far composition, believable wet rock and flowing water, an unobstructed bridge silhouette, no material fallback, and a measured p95 at or above the project's 30 FPS target on the tested hardware. Hero assets: bridge joints, layered rock, moss, fern clusters, stream VFX.
+
+### 3. Make repair and stewardship the first cultural consequence of a shared place
+
+**What the player sees:** A resident notices a loose railing or a damaged marker at the crossing; another resident knows a practical way to repair it. A repaired component remains visibly distinct. Later someone refers to the work, not because the scene was scripted but because the repair has a witnessed, persistent history.
+
+**Why it matters:** Culture is more than artifacts and critique. Care, shared responsibility, and learned maintenance practices can produce an institution in miniature. The same canonical event chain can later govern buildings, paths, infrastructure and public works without giving LLMs direct geometry-editing authority.
+
+**Why it fits:** Resident observations and memories, delivered conversation, craft attempts/lessons, `IslandChronicle`, the feedback/request queue and world-state persistence already cover parts of the lifecycle. The November 29 request-invitation test confirms invitations but not spontaneous proposals, so this must start as a deterministic fixture, not a claim of autonomous behavior.
+
+**Smallest practical implementation:** Introduce one engine-neutral `MaintenanceRecord` for a pre-authored crossing component: stable object ID, observed defect, reporter, authorized repair action, actor, material consumed (if modeled), before/after state, provenance and reversible operation ID. Drive one fixture through report → review → deterministic repair → save/reload. Let residents discuss only observations actually delivered to them. Avoid a generic city-scale construction system.
+
+**First visual milestone:** A single railing segment visibly repaired with a different join/patch material, accompanied by a resident who witnessed the repair and can correctly describe it. One carefully authored before/after mesh variant is more useful than procedural fabrication.
+
+### Concept art — The Crossing That People Care For
+
+**Complete reproducible direction:** Cinematic 16:9 low stream-bank camera, looking diagonally upward through a cool, rain-washed woodland ravine. A small arched pedestrian bridge crosses a narrow clear stream above layered moss-covered dark stone, with carefully detailed timber decking, practical metal safety rails and stone abutments. One resident rests on the railing watching the forest; a second kneels measuring a joint or checking a repair; a third plants or tends ferns along a stable bank. A small bird perches near the foreground and a deer is glimpsed in the misty distance. Behind the bridge, a modest illuminated shelter sits among tall broadleaf trees. Late morning after rain, shafts of pale sun through a deep canopy, low drifting mist, wet stone reflections, flowing water, restrained warm lamps, and nuanced fern/bark/wood/metal material response. Strong foreground/midground/background depth and negative space around the bridge silhouette. Architecture is fit for terrain and maintenance, neither medieval fantasy nor futuristic genre. Signature detail: a single visibly newer railing joint beside weathered older parts, suggesting generations of attentive repair. The scene is an aspirational Unreal art target; no claim is made that this bridge or repair currently exists in the Island.
+
+**Generated concept image:** Generated during this run and delivered in ChatGPT. The available GitHub text writer does not provide a binary image-upload operation, so no repository PNG path is claimed.
+
 ## 2026-11-29 — From resident feedback to visible work, fix the camera, and give craft a public life
 
 **Current-main review (2026-11-29):** Recent code is no longer dormant. The optional resident-feedback invitation was compiled and exercised in a 960-second isolated run: Aster, Innkeeper, and Raven each received one invitation, none submitted a request, and an Aster–Innkeeper conversation delivered four lines. A BlueJar promise prototype now includes a world-state ledger, deadline transitions, visible carry/set-down, witnessed delivery and Chronicle/Atlas provenance, but the corrected jar placement in the ignored local Island map and the end-to-end social lifecycle are not yet visually verified. The offline World Atlas and personal place-name inspection are implemented; the checked-in memories contained no actual place-name claim as of November 25. The November 25 current-main spectator run reached world-ready and exited normally. Latest commits `e0df85e7` and `86343406` work on establishing-camera collision clearance after saved Inn shots revealed foreground counter/beam clipping. The latest sweep change needs a new build and capture. Assets under `Content` and local map state are not fully represented in git; do not infer visual success from source commits. Sources: `docs/findings/2026-11-23-social-commitment-conversation.md`, `docs/findings/2026-10-11-request-accumulation-playtest.md`, `Source/CaptiveSky_2/Agent/IslandSpectator.cpp`, `Scripts/Build-WorldAtlas.py`.
