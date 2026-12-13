@@ -1,5 +1,51 @@
 # Captive Sky — Weekly Worldbuilding Ideas
 
+## 2026-12-13 — A shared gathering place, causal attention, and cultural repertoire
+
+**Repository evidence reviewed (2026-12-13):** Recent GitHub commits show the December 6 documentation commit `e0eabc5d` at the head of `main`, with no newer tracked implementation commits in the recent search. Existing documentation identifies `IslandWorldStateSubsystem`, `IslandChronicle`, `IslandTrail`, `AgentMemoryComponent`, `AgentSocialSubsystem`, `IslandSpectator.cpp`, the Inn and Listening Stones, craft-attempt/lesson records, weather/daylight systems and the offline `Scripts/Build-WorldAtlas.py`. These recommendations are design proposals, not claims of implemented features. Local ignored Unreal map/content assets and runtime appearance cannot be verified through tracked source alone.
+
+### 1. Create a small, beautiful outdoor gathering place whose use changes its appearance
+
+**What the visitor experiences:** A few residents discover that a sheltered clearing has unusually good acoustics and views. They meet there, improvise performances and talks, gradually wear a path to the place, and eventually request modest seating and rain shelter. A visitor first encounters a remarkable physical composition, then notices that its details have accumulated from actual activity rather than being a static stage.
+
+**Why it matters:** This gives the project a first-class visual goal that is also a future test bed for reversible resident-led construction. Do not build an entire amphitheater procedurally: begin with a beautiful authored stage, then permit canonical, validated small modifications.
+
+**Why it fits:** Existing landmark/visitor logic around Listening Stones, `IslandTrail` evidence, weather and daylight, spectator captures, and resident feedback/request mechanisms can all be reused. No new simulation service is required for the first slice.
+
+**Smallest practical implementation:** Choose an existing safe landmark-adjacent clearing. Create a disposable 12–20 m Unreal art slice with a deliberate camera, layered rock and ground materials, restrained lighting and a handful of high-quality modular seating/cover pieces. Expose one optional canonical `gathering_site` identity, but leave actual placement authored until the world-modification transaction contract is tested. Profile the fixed camera before merging.
+
+**First visual milestone:** A 15-second real-time traversal from a worn approach path into a compelling small performance space during passing rain, with convincing material response, silhouettes and spatial composition, no material fallback and measured frame time. Hero assets: high-quality rock edges, joinery, translucent shelter fabric and one instrument or sculpture.
+
+### 2. Introduce event-driven causal attention instead of proximity-driven intelligence
+
+**What the visitor experiences:** Two residents can settle a disagreement, notice a fallen object or react to a missed promise while no player is present. When the visitor returns, the consequence is already part of the world's history, but nearby characters animate and speak at higher fidelity.
+
+**Why it matters:** The canonical world should deepen simulation around meaningful causal events, not around camera presence. This is distinct from adding another event ledger: it specifies how existing records trigger computation at different fidelity levels.
+
+**Why it fits:** `IslandChronicle`, BlueJar social commitments, resident memory/conversation and `IslandWorldStateSubsystem` provide concrete event sources and outcomes; `Scripts/Build-WorldAtlas.py` provides an independent consumer of stopped-world state.
+
+**Smallest practical implementation:** Add an engine-neutral `CausalAttentionPolicy` function operating on one already-persisted event (e.g. promise due, promise missed, witnessed discovery). Return deterministic urgency, affected resident IDs, reasoning budget class and next evaluation time. Test two scenarios without Unreal and enforce per-world budgets and idempotency. Observation changes only presentation fidelity, never whether the event happened.
+
+**First visual milestone:** A two-panel replay: an offline timeline shows a promise becoming due and resolved while Unreal is closed; on reopening, the Inn resident reacts with an appropriate, memory-grounded line and animation. A debug overlay can show why that event was escalated.
+
+### 3. Build the first shared repertoire of cultural performances
+
+**What the visitor experiences:** A resident performs a short original tune or recites a piece at the gathering place. Another resident remembers it, tries a recognizable variant later, and credits the source. An audience responds differently based on experience; a performance can be preserved as an artifact and revisited.
+
+**Why it matters:** Culture becomes something residents make, recognize, evaluate, imitate and change. The goal is not to invent an elaborate music-generation stack but to connect existing craft and memory mechanisms to observable, persistent creative work.
+
+**Why it fits:** Existing craft attempts and lessons, `AgentMemoryComponent`, `AgentSocialSubsystem`, delivered conversation and `IslandChronicle` already offer provenance and social transmission primitives. The Listening Stones provide a natural quiet-performance prototype if the new gathering slice is not ready.
+
+**Smallest practical implementation:** Create a renderer-neutral `PerformanceWork` record with creator, source work, version, approved short original motif or authored spoken fragment, witnesses, event ID and attributed evaluations. Seed one authored original 4–8-second motif, one resident-to-resident teaching event and one changed reprise. Avoid assuming the engine can synthesize expressive performances automatically.
+
+**First visual milestone:** Two performances of the same short motif with a noticeable variation, an audience member who can correctly identify the source, and a visible record of the work. One excellent instrument prop, restrained gesture animation and spatial sound matter far more than many generic performers.
+
+### Concept art — The Storm Rehearsal
+
+**Complete reproducible direction:** Cinematic photorealistic 16:9 composition, human-height camera just inside a modest outdoor performance enclosure built into a rugged hillside. The view crosses a wet stone stage toward terraced seating and an enormous blue-violet storm front beyond; distant lightning briefly silhouettes the horizon. A practical tensioned cream fabric canopy on slender steel supports shelters part of the stage, with visible drainage and durable stone anchors. Foreground: one resident plays a distinctive handmade bowed-string instrument, while another adjusts a canopy fitting; a few others listen, sketch, and exchange observations. Older repaired seating stones and a newly fitted bracket make the site's accumulated history legible. Materials: dark wet basalt, moss, worked timber, brushed steel, weathered fabric and warm portable lantern glass. The palette contrasts cool storm-blue ambient light with small amber pools of task light. Camera is intimate, with wide environmental negative space beyond the amphitheater. The scene is a coherent, purpose-built place rather than medieval fantasy, science fiction or a coastal tourist village. Signature detail: a listener's annotated score and a repaired instrument case near the performer connect performance, learning and maintenance. This is aspirational art direction, not an existing map or asset.
+
+**Concept image:** Generated in ChatGPT on 2026-12-13; binary image not included in this text-only GitHub commit.
+
 ## 2026-12-06 — Prove the world survives its lens, build a woodland crossing, and make maintenance cultural
 
 **Repository evidence reviewed (2026-12-06):** Current `main` still ends at the November 29 documentation commit `864d7459`; no newer tracked implementation commits appeared in the recent commit search. The existing `Scripts/Build-WorldAtlas.py` explicitly consumes stopped-world snapshots, never opens Unreal and is read-only. `docs/findings/2026-11-23-social-commitment-conversation.md` reports that the BlueJar lifecycle has code and a successful current-main spectator run, but no verified promise fulfillment and that the local map/prop state is ignored by Git. The resident-feedback run delivered invitations without proposals. The Inn spectator camera's sweep fix remains unverified by a new render. These are not claims that the proposed work below is already implemented.
