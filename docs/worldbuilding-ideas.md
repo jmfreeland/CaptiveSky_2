@@ -1,5 +1,27 @@
 # Captive Sky — Weekly Worldbuilding Ideas
 
+## 2026-12-20 — The Headland Stage: architecture, shared use and acoustics
+
+**Repository evidence:** The weekly review reported December 13 documentation commit `2068bb4d` and November 25 camera-clearance implementation commit `86343406`. Existing landmark, trail, weather, spectator, social commitment, memory, craft and Chronicle systems are foundations, not evidence that the proposed venue exists. The precise site remains unvalidated.
+
+### 1. Build a modular architectural kit for the stage
+
+Primary visual priority. Begin with an intimate 20–30-seat venue: curved seating, timber performance deck, tensile canopy and landscaped approach. Use five reusable component types (seating, decking, canopy supports, foundations and access paths), stable canonical identities and validated reversible placement operations. Preserve base geology. Existing Island landmarks, IslandTrail, weather presentation and spectator cameras provide integration points. Codex can implement component records and materialization; prioritize authored fabric, tension hardware, stonework and timber assets. First milestone: a continuous walk from approach to seating to stage with convincing proportions, materials and shadows.
+
+### 2. Give residents competing uses for the stage
+
+Aster wants to rehearse, Rowan needs to inspect the canopy, another resident wants quiet reading. Let residents negotiate rather than scripting universal schedules. Introduce an engine-neutral VenueUseRequest with venue, purpose, proposed time, participants and outcome. Deterministic scheduling detects conflicts; resident conversations negotiate resolutions, with commitments, memory and Chronicle preserving consequences. First milestone: two residents arrive at different agreed times with appropriate objects and accurate memories. Headless negotiation is a future capability, not an existing implementation.
+
+### 3. Give the stage its own acoustic identity
+
+A visitor walks from the performer through the seating and hears changes in distance, shelter, wind and reflections. Start with three authored acoustic zones, one original instrumental recording and a persistent AcousticObservation linking resident, location and performance. Unreal handles spatial audio and reverberation; canonical state retains observations and consequences. Existing craft lessons, memory, landmarks and weather are useful foundations. First milestone: a continuous walk during a performance with convincing acoustic perspective. Initial acoustics are authored approximations, not measured physical simulation. Later residents may discover preferences and propose improvements.
+
+### Concept art — The Headland Stage
+
+Cinematic wide 16:9 composition from human height on the approach to a compact amphitheatre set against a rocky coastal hillside, overlooking a broad bay and distant islands. A curved timber performance deck sits beneath a cream tensile-fabric canopy supported by slender steel members. Pale fitted stone seating accommodates approximately 20–30 people. Practical anchors, drainage and a timber acoustic screen make the architecture credible. Native flowers and grasses soften the boundaries between construction and geology. Two residents discuss the design while another approaches carrying an instrument case. A guitar and music stand await rehearsal. Broken daylight creates natural shadows across warm timber, pale stone and green vegetation, contrasting with the cool blue sea. Architecture combines materials and technologies according to function rather than historical era. Signature detail: a temporary chalk architectural drawing on a foreground rock echoes the geometry of the completed seating, accompanied by a notebook and tools. Aspirational visual target; site not selected or validated. Image generated in ChatGPT; binary not included in this Markdown update.
+
+**Suggested build order:** Select the site and three camera angles; build reusable architecture; establish atmospheric instrumental sound; introduce resident negotiation and agency.
+
 ## 2026-12-13 — A shared gathering place, causal attention, and cultural repertoire
 
 **Repository evidence reviewed (2026-12-13):** Recent GitHub commits show the December 6 documentation commit `e0eabc5d` at the head of `main`, with no newer tracked implementation commits in the recent search. Existing documentation identifies `IslandWorldStateSubsystem`, `IslandChronicle`, `IslandTrail`, `AgentMemoryComponent`, `AgentSocialSubsystem`, `IslandSpectator.cpp`, the Inn and Listening Stones, craft-attempt/lesson records, weather/daylight systems and the offline `Scripts/Build-WorldAtlas.py`. These recommendations are design proposals, not claims of implemented features. Local ignored Unreal map/content assets and runtime appearance cannot be verified through tracked source alone.
