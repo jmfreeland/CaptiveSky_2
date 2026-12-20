@@ -22,6 +22,28 @@ Cinematic wide 16:9 composition from human height on the approach to a compact a
 
 **Suggested build order:** Select the site and three camera angles; build reusable architecture; establish atmospheric instrumental sound; introduce resident negotiation and agency.
 
+## 2026-12-20 — Give the human collaborator a project workroom
+
+**Repository review (2026-12-20):** The Headland Stage proposal is now on `main`, and a modular Headland trial is active in the shared working tree. The player controller already uses UMG panels for conversation, the guest book and resident arrangements. The game module does not currently include an embedded browser dependency. The office can extend this interaction style and connect the Island to selected real-world projects without making external services part of canonical Island state.
+
+### 1. Build a small field office that opens the visitor's real projects
+
+**What the visitor experiences:** The visitor follows an established path to a compact, weatherproof workroom. A physical Island map, notebook and pinned observations sit beside a desk. Interacting with the desk opens a floating work panel with named research pages and project apps. A selected Island place or Chronicle event can be carried into a project view when the visitor chooses. Residents may stop by, leave an optional note or respond to a question. Their visits do not interrupt their ordinary routines.
+
+**Why it fits:** The office gives the human collaborator a recognizable home in the shared world and a bridge to research and tools used outside Unreal. Existing UMG widgets provide a familiar basis for the panel. Pages that rely on the visitor's signed-in browser session can open in the default browser, while suitable local web apps can appear in an embedded panel. A user-local registry can hold friendly project names and launch targets without placing personal links or credentials in the Island save.
+
+**Smallest practical implementation:** Author one room and a covered porch on an existing path after the active Headland trial establishes the site's route and scale. Add a desk interaction that opens a project picker with one research page and one custom app. Load the embedded view only while its panel is open, and let the visitor close it and return to the live Island immediately. Keep app links in user settings and require a deliberate click to open each target.
+
+**First visual milestone:** A short approach along a worn path, a warmly lit workroom with a hand-marked Island map, and a floating project page that opens from the desk while the world remains responsive. A second project tile opens one selected local app. Record frame time and memory with the panel open and closed.
+
+### Concept art — The Island Project Office
+
+**Complete reproducible direction:** Wide 16:9 realistic real-time environment concept art from a human-height view on a well-used coastal path. A compact weatherproof field studio sits slightly back among wind-shaped trees above a sheltered bay, with practical local stone footings, repaired timber framing, clear glazing and a covered porch. Through the open door, a visitor works at a simple desk with a tactile Island map, notebook and a few pinned project notes. One restrained floating desktop-style window beside the desk shows an abstract research page with a small project-tile area. Keep its interface plausible and avoid readable text. A resident shares a paper note while another walks along the path. The Inn glows across the water and a modest gathering place is visible farther along the coast. Both remain secondary to the office. Late afternoon after rain, warm task lighting inside against cool daylight outside, believable wet stone and timber, clear glass, worn grass edges and small metal fittings. The office should feel like an individual workroom that has become part of Island life, with no dominant tower, corporate campus, fantasy ornament or neon technology.
+
+![Concept art of the Island Project Office](concept-art/2026-12-20-island-project-office.png)
+
+**Image status:** Generated on 2026-12-20 for this proposal. It is an art-direction reference and does not depict an existing Island building or a finished in-game web integration.
+
 ## 2026-12-13 — A shared gathering place, causal attention, and cultural repertoire
 
 **Repository evidence reviewed (2026-12-13):** Recent GitHub commits show the December 6 documentation commit `e0eabc5d` at the head of `main`, with no newer tracked implementation commits in the recent search. Existing documentation identifies `IslandWorldStateSubsystem`, `IslandChronicle`, `IslandTrail`, `AgentMemoryComponent`, `AgentSocialSubsystem`, `IslandSpectator.cpp`, the Inn and Listening Stones, craft-attempt/lesson records, weather/daylight systems and the offline `Scripts/Build-WorldAtlas.py`. These recommendations are design proposals, not claims of implemented features. Local ignored Unreal map/content assets and runtime appearance cannot be verified through tracked source alone.
